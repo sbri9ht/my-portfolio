@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Works | Kim Mirae Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* works.html 전용 추가 스타일 */
+        .works-container {
+            max-width: 1200px;
+            margin: 120px auto 50px;
+            padding: 0 20px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .section-title {
+            color: var(--point-color);
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        /* 1. 프로젝트 카드 레이아웃 (가로 배치) */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(128, 128, 0, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(10px);
+        }
+
+        /* 2. 인터랙티브 효과: 호버 시 떠오름 및 올리브 불빛 */
+        .project-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--point-color);
+            box-shadow: 0 10px 30px rgba(128, 128, 0, 0.3);
+        }
+
+        .project-tag {
+            color: var(--point-color);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .project-desc {
+            color: #bbb;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* 핵심 성과 강조 */
+        .project-result {
+            background: rgba(128, 128, 0, 0.15);
+            color: var(--sub-text-color);
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        /* 3. 외부 링크 버튼 */
+        .btn-more {
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            background: var(--point-color);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .btn-more:hover {
+            background: #a2ad91;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-container">
+        <div class="blob"></div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">Mirae.</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="works.html" class="active">Works</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="works-container">
+        <h2 class="section-title">Selected Projects</h2>
+        
+        <div class="project-grid">
+            <article class="project-card">
+                <div>
+                    <span class="project-tag">Marketing</span>
+                    <h3 class="project-title">AI 활용 개인화 타겟 광고 캠페인</h3>
+                    <p class="project-desc">소비자 데이터를 AI로 분석하여 최적의 타겟군을 설정하고 개인화된 메시지를 전달한 프로젝트입니다. </p>
+                    <div class="project-result">성과: 클릭률 20% 상승 </div>
+                </div>
+                <a href="https://example.com/project1" target="_blank" class="btn-more">자세히 보기</a>
+            </article>
+
+            <article class="project-card">
+                <div>
+                    <span class="project-tag">Automation</span>
+                    <h3 class="project-title">파이썬 기반 보고서 자동 생성 봇 개발</h3>
+                    <p class="project-desc">반복적인 수동 보고서 작성 과정을 자동화하여 업무 효율성을 극대화한 솔루션입니다. </p>
+                    <div class="project-result">성과: 업무 시간 50% 단축 </div>
+                </div>
+                <a href="https://example.com/project2" target="_blank" class="btn-more">자세히 보기</a>
+            </article>
+
+            <article class="project-card">
+                <div>
+                    <span class="project-tag">Data Analysis</span>
+                    <h3 class="project-title">KOSPI 시황 데이터 시각화 대시보드 제작</h3>
+                    <p class="project-desc">복잡한 시장 지표를 한눈에 파악할 수 있도록 태블로를 활용해 직관적인 대시보드를 구축했습니다. </p>
+                    <div class="project-result">성과: 데이터 기반 의사결정 지원 </div>
+                </div>
+                <a href="https://example.com/project3" target="_blank" class="btn-more">자세히 보기</a>
+            </article>
+        </div>
+    </div>
+
+    <script>
+        // 배경 마우스 트래킹
+        const blob = document.querySelector(".blob");
+        document.addEventListener("mousemove", (e) => {
+            blob.style.transform = `translate(${e.clientX - 150}px, ${e.clientY - 150}px)`;
+        });
+    </script>
+</body>
+</html>

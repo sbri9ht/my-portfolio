@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kim Mirae | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-container">
+        <div class="blob"></div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">Mirae.</div>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="works.html">Works</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <div class="hero-content">
+            <div class="profile-img-container">
+                <img src="kim-mirae.png" alt="김미래 프로필 사진" class="profile-img">
+            </div>
+
+            <h1 class="typing-text">
+                <span class="text-content"></span>
+                <span class="cursor">|</span>
+            </h1>
+            <p class="sub-text">AI 활용 마케터 & 스마트 오피스 운영 전문가</p>
+        </div>
+    </main>
+
+    <script>
+        // 타이핑 애니메이션 자바스크립트
+        const text = "데이터로 읽고, AI로 실행하는 하이브리드 인재, 김미래입니다.";
+        const textContent = document.querySelector(".text-content");
+        let index = 0;
+
+        function type() {
+            if (index < text.length) {
+                textContent.textContent += text.charAt(index);
+                index++;
+                setTimeout(type, 100); // 타이핑 속도 조절
+            }
+        }
+
+        // 배경 오브젝트 마우스 트래킹 효과
+        const blob = document.querySelector(".blob");
+        document.addEventListener("mousemove", (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            // 부드럽게 따라오도록 변환 값 설정
+            blob.style.transform = `translate(${x - 150}px, ${y - 150}px)`;
+        });
+
+        window.onload = type;
+    </script>
+</body>
+</html>

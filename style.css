@@ -1,0 +1,164 @@
+/* 1. 전체 분위기: 깊고 어두운 밤하늘 다크모드 */
+:root {
+    --bg-color: #0a0b10;          /* 매우 어두운 네이비 블랙 */
+    --text-color: #e0e0e0;        /* 눈이 편안한 밝은 그레이 */
+    --point-color: #808000;       /* 세련된 올리브 그린 */
+    --sub-text-color: #a2ad91;    /* 보조 텍스트용 세이지 그린 */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    overflow: hidden; /* 배경 오브젝트를 위해 스크롤 방지 */
+}
+
+/* 6. 레이아웃: 화면 정중앙 배치 */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* 5. 메뉴판 디자인: 네비게이션 상단 가로 배치 */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 30px 50px;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--point-color);
+    letter-spacing: -1px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 1rem;
+    transition: 0.3s;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+/* 3. 포인트 컬러: 메뉴 마우스 호버 효과 */
+nav ul li a:hover {
+    color: var(--point-color);
+}
+
+/* 현재 페이지(Home) 밑줄 표시 */
+nav ul li a.active {
+    color: var(--point-color);
+}
+
+nav ul li a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--point-color);
+}
+
+/* 4. 사진 꾸미기: 원형 및 글로우 효과 */
+.profile-img-container {
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 30px;
+    border-radius: 50%;
+    border: 3px solid var(--point-color);
+    overflow: hidden;
+    /* 은은하게 빛나는 효과 */
+    box-shadow: 0 0 25px rgba(128, 128, 0, 0.4);
+    transition: transform 0.5s ease;
+}
+
+.profile-img-container:hover {
+    transform: scale(1.05);
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 타이핑 텍스트 및 서브 문구 */
+.typing-text {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+    min-height: 1.2em; /* 텍스트가 나타나기 전 높이 유지 */
+}
+
+.cursor {
+    color: var(--point-color);
+    animation: blink 0.8s infinite;
+}
+
+.sub-text {
+    font-size: 1.1rem;
+    color: var(--sub-text-color);
+    letter-spacing: 2px;
+}
+
+/* 3. 배경 효과: 움직이는 원형 오브젝트 */
+.bg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.blob {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(128, 128, 0, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+    border-radius: 50%;
+    position: absolute;
+    pointer-events: none;
+    transition: transform 0.15s ease-out; /* 마우스 따라오는 속도 */
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* 반응형 모바일 고려 */
+@media (max-width: 768px) {
+    .typing-text { font-size: 1.5rem; }
+    .profile-img-container { width: 180px; height: 180px; }
+    nav ul { gap: 20px; }
+}
